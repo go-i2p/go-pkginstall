@@ -45,7 +45,7 @@ func TestValidateSymlink(t *testing.T) {
 
 	// Create a file that already exists
 	existingFile := filepath.Join(tmpDir, "existing.txt")
-	if err := ioutil.WriteFile(existingFile, []byte("test"), 0644); err != nil {
+	if err := ioutil.WriteFile(existingFile, []byte("test"), 0o644); err != nil {
 		t.Fatalf("Failed to create existing file: %v", err)
 	}
 
@@ -83,23 +83,23 @@ func TestValidatePackage(t *testing.T) {
 
 	// Create a valid package structure
 	validPkgDir := filepath.Join(tmpDir, "valid-pkg")
-	if err := os.Mkdir(validPkgDir, 0755); err != nil {
+	if err := os.Mkdir(validPkgDir, 0o755); err != nil {
 		t.Fatalf("Failed to create valid package dir: %v", err)
 	}
 
 	debianDir := filepath.Join(validPkgDir, "DEBIAN")
-	if err := os.Mkdir(debianDir, 0755); err != nil {
+	if err := os.Mkdir(debianDir, 0o755); err != nil {
 		t.Fatalf("Failed to create DEBIAN dir: %v", err)
 	}
 
 	controlFile := filepath.Join(debianDir, "control")
-	if err := ioutil.WriteFile(controlFile, []byte("Package: test\nVersion: 1.0\n"), 0644); err != nil {
+	if err := ioutil.WriteFile(controlFile, []byte("Package: test\nVersion: 1.0\n"), 0o644); err != nil {
 		t.Fatalf("Failed to create control file: %v", err)
 	}
 
 	// Create an invalid package structure
 	invalidPkgDir := filepath.Join(tmpDir, "invalid-pkg")
-	if err := os.Mkdir(invalidPkgDir, 0755); err != nil {
+	if err := os.Mkdir(invalidPkgDir, 0o755); err != nil {
 		t.Fatalf("Failed to create invalid package dir: %v", err)
 	}
 

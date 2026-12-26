@@ -22,7 +22,7 @@ func TestSymlinkProcessor(t *testing.T) {
 
 	// Create some test directories inside
 	secureDir := filepath.Join(tempDir, "secure")
-	if err := os.MkdirAll(secureDir, 0755); err != nil {
+	if err := os.MkdirAll(secureDir, 0o755); err != nil {
 		t.Fatalf("Failed to create secure directory: %v", err)
 	}
 
@@ -146,18 +146,18 @@ func TestSymlinkProcessor(t *testing.T) {
 	t.Run("ProcessQueuedSymlinksReal", func(t *testing.T) {
 		// Create source file
 		sourceDir := filepath.Join(secureDir, "bin")
-		if err := os.MkdirAll(sourceDir, 0755); err != nil {
+		if err := os.MkdirAll(sourceDir, 0o755); err != nil {
 			t.Fatalf("Failed to create source directory: %v", err)
 		}
 
 		sourceFile := filepath.Join(sourceDir, "real-app")
-		if err := ioutil.WriteFile(sourceFile, []byte("test content"), 0644); err != nil {
+		if err := ioutil.WriteFile(sourceFile, []byte("test content"), 0o644); err != nil {
 			t.Fatalf("Failed to create source file: %v", err)
 		}
 
 		// Create target directory
 		targetDir := filepath.Join(tempDir, "target")
-		if err := os.MkdirAll(targetDir, 0755); err != nil {
+		if err := os.MkdirAll(targetDir, 0o755); err != nil {
 			t.Fatalf("Failed to create target directory: %v", err)
 		}
 

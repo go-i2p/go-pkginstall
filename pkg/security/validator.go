@@ -418,7 +418,6 @@ func (v *Validator) ValidatePackage(packageDir string) error {
 
 		return nil
 	})
-
 	if err != nil {
 		return fmt.Errorf("error walking package directory: %w", err)
 	}

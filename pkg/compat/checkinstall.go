@@ -295,7 +295,6 @@ func runCheckinstall(cmd *cobra.Command, args []string, flags *CheckinstallFlags
 		buildOpts.SourceDir,
 		buildOpts.OutputDir,
 	)
-
 	if err != nil {
 		return fmt.Errorf("failed to create package builder: %w", err)
 	}

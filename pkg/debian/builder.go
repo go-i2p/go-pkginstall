@@ -48,7 +48,7 @@ func NewBuilder(pkg *Package, sourceDir, outputDir string) (*Builder, error) {
 	}
 
 	// Create the output directory if it doesn't exist
-	if err := os.MkdirAll(outputDir, 0755); err != nil {
+	if err := os.MkdirAll(outputDir, 0o755); err != nil {
 		return nil, fmt.Errorf("failed to create output directory: %w", err)
 	}
 
@@ -181,7 +181,7 @@ func (b *Builder) Clean() error {
 // createDebianDir creates the DEBIAN directory structure
 func (b *Builder) createDebianDir() error {
 	debianDir := filepath.Join(b.BuildDir, "DEBIAN")
-	if err := os.MkdirAll(debianDir, 0755); err != nil {
+	if err := os.MkdirAll(debianDir, 0o755); err != nil {
 		return fmt.Errorf("failed to create DEBIAN directory: %w", err)
 	}
 
@@ -189,14 +189,14 @@ func (b *Builder) createDebianDir() error {
 	controlPath := filepath.Join(debianDir, "control")
 	controlContent := b.generateControlFile()
 
-	if err := os.WriteFile(controlPath, []byte(controlContent), 0644); err != nil {
+	if err := os.WriteFile(controlPath, []byte(controlContent), 0o644); err != nil {
 		return fmt.Errorf("failed to write control file: %w", err)
 	}
 
 	// Write maintainer scripts
 	for scriptName, content := range b.Scripts {
 		scriptPath := filepath.Join(debianDir, scriptName)
-		if err := os.WriteFile(scriptPath, []byte(content), 0755); err != nil {
+		if err := os.WriteFile(scriptPath, []byte(content), 0o755); err != nil {
 			return fmt.Errorf("failed to write %s script: %w", scriptName, err)
 		}
 	}
@@ -330,7 +330,7 @@ func (b *Builder) copyFiles() error {
 			}
 		} else {
 			// Create parent directory if it doesn't exist
-			if err := os.MkdirAll(filepath.Dir(targetPath), 0755); err != nil {
+			if err := os.MkdirAll(filepath.Dir(targetPath), 0o755); err != nil {
 				return fmt.Errorf("failed to create parent directory for %s: %w", targetPath, err)
 			}
 
@@ -355,10 +355,10 @@ func (b *Builder) copyFiles() error {
 			mode := info.Mode()
 			if !b.PreservePerms {
 				// Default permissions: rw-r--r--
-				mode = 0644
+				mode = 0o644
 				// Make executable files executable by all
-				if mode&0100 != 0 {
-					mode = 0755
+				if mode&0o100 != 0 {
+					mode = 0o755
 				}
 			}
 

@@ -91,7 +91,7 @@ func (p *SymlinkProcessor) QueueSymlink(request SymlinkRequest) error {
 }
 
 // ProcessPath examines a path, determines if it needs a symlink, and queues it if necessary
-func (p *SymlinkProcessor) ProcessPath(originalPath string, transformedPath string) error {
+func (p *SymlinkProcessor) ProcessPath(originalPath, transformedPath string) error {
 	needsSymlink := false
 
 	// If transformed path is empty, we need to calculate it
@@ -193,7 +193,7 @@ func (p *SymlinkProcessor) createSymlink(request SymlinkRequest) error {
 
 	// Create parent directory if it doesn't exist
 	parentDir := filepath.Dir(request.Target)
-	if err := os.MkdirAll(parentDir, 0755); err != nil {
+	if err := os.MkdirAll(parentDir, 0o755); err != nil {
 		return fmt.Errorf("failed to create parent directory %s: %w", parentDir, err)
 	}
 

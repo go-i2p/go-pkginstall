@@ -12,7 +12,7 @@ import (
 
 func main() {
 	// Initialize the root command
-	var rootCmd = &cobra.Command{
+	rootCmd := &cobra.Command{
 		Use:   "pkginstall",
 		Short: "A secure replacement for Checkinstall",
 		Long:  `pkginstall is a command-line utility for creating Debian packages with enhanced security features.`,

@@ -88,7 +88,7 @@ func TestSymlinkManager_CreateSymlink(t *testing.T) {
 	t.Run("successful symlink creation", func(t *testing.T) {
 		// Create a source file
 		sourceFile := filepath.Join(tempDir, "source.txt")
-		if err := os.WriteFile(sourceFile, []byte("test content"), 0644); err != nil {
+		if err := os.WriteFile(sourceFile, []byte("test content"), 0o644); err != nil {
 			t.Fatalf("Failed to create source file: %v", err)
 		}
 
@@ -114,13 +114,13 @@ func TestSymlinkManager_CreateSymlink(t *testing.T) {
 	t.Run("collision detection", func(t *testing.T) {
 		// Create a file that will cause a collision
 		existingFile := filepath.Join(tempDir, "existing.file")
-		if err := os.WriteFile(existingFile, []byte("existing content"), 0644); err != nil {
+		if err := os.WriteFile(existingFile, []byte("existing content"), 0o644); err != nil {
 			t.Fatalf("Failed to create existing file: %v", err)
 		}
 
 		// Try to create a symlink with the same target name
 		sourceFile := filepath.Join(tempDir, "another_source.txt")
-		if err := os.WriteFile(sourceFile, []byte("test content"), 0644); err != nil {
+		if err := os.WriteFile(sourceFile, []byte("test content"), 0o644); err != nil {
 			t.Fatalf("Failed to create source file: %v", err)
 		}
 
